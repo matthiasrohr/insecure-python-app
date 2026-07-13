@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_icon %}D{% endblock %}
+{% block eyebrow %}Order Operations{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="metrics-grid" aria-label="Summary">
+  <article class="metric-card">
+    <div>
+      <span>Orders</span>
+      <strong>{{ orders|length }}</strong>
+      <p>{% if current_user.admin or current_user.role == "ADMIN" %}All operational records{% else %}Assigned to this account{% endif %}</p>
+    </div>
+    <span class="metric-icon">O</span>
+  </article>
+  <article class="metric-card">
+    <div>
+      <span>Documents</span>
+      <strong>{{ documents|length }}</strong>
+      <p>Repository records</p>
+    </div>
+    <span class="metric-icon">F</span>
+  </article>
+  <article class="metric-card">
+    <div>
+      <span>Role</span>
+      <strong>{{ current_user.role }}</strong>
+      <p>{{ current_user.email }}</p>
+    </div>
+    <span class="metric-icon">U</span>
+  </article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="data-panel dashboard-primary-panel">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Fulfillment</p>
+        <h2>{% if current_user.admin or current_user.role == "ADMIN" %}All orders{% else %}My orders{% endif %}</h2>
+      </div>
+      <a class="secondary-link" href="/orders">Manage orders</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Item</th><th>Status</th><th>Owner</th><th>Region</th></tr></thead>
+        <tbody>
+        {% for order in orders %}
+          <tr>
+            <td class="mono-cell">#{{ order.id }}</td>
+            <td><a class="inline-link" href="/orders/{{ order.id }}">{{ order.item_name }}</a></td>
+            <td><span class="status-pill {% if order.status == 'PENDING' %}warning{% elif order.status == 'CANCELLED' %}danger{% endif %}">{{ order.status }}</span></td>
+            <td><span class="owner-chip">{{ order.owner_username }}</span></td>
+            <td><span class="region-chip">{{ order.region }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="data-panel dashboard-side-panel">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Repository</p>
+        <h2>Documents</h2>
+      </div>
+      <a class="secondary-link" href="/documents">Open</a>
+    </div>
+    <div class="record-list">
+      {% for document in documents %}
+        <div class="record-row">
+          <span class="record-icon">F</span>
+          <div>
+            <strong>{{ document.title }}</strong>
+            <span>#{{ document.id }} · {{ document.owner_username }} · {{ document.storage_name }}</span>
+          </div>
+          <span class="status-pill muted">{{ document.classification }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

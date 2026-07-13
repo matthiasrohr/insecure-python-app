@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block page_icon %}P{% endblock %}
+{% block eyebrow %}Account{% endblock %}
+{% block page_title %}Profile{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Profile</h1>
+  <dl class="details">
+    <dt>User</dt><dd>{{ profile.username }}</dd>
+    <dt>Role</dt><dd>{{ profile.role }}</dd>
+    <dt>Admin</dt><dd>{{ profile.admin }}</dd>
+  </dl>
+  <form method="post" class="form">
+    <label>Email <input name="email" value="{{ profile.email }}"></label>
+    <label>Region <input name="region" value="{{ profile.region }}"></label>
+    <button type="submit">Save profile</button>
+  </form>
+</section>
+{% endblock %}

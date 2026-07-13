@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}insecure-python-app{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'assets/app.css' %}">
+</head>
+<body class="{% if current_user %}app-shell{% else %}public-shell{% endif %}">
+  {% if current_user %}
+    <aside class="sidebar">
+      <a class="app-brand" href="/dashboard" aria-label="Dashboard">
+        <span class="brand-mark brand-mark-small">PY</span>
+        <span>
+          <strong>OrderDesk</strong>
+          <small>Python Ops</small>
+        </span>
+      </a>
+      <nav class="nav-list" aria-label="Primary">
+        <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}"><span class="nav-icon">D</span><span>Dashboard</span></a>
+        <a href="/orders" class="{% if request.path == '/orders' %}active{% endif %}"><span class="nav-icon">O</span><span>Orders</span></a>
+        <a href="/documents" class="{% if request.path == '/documents' %}active{% endif %}"><span class="nav-icon">F</span><span>Documents</span></a>
+        <a href="/profile" class="{% if request.path == '/profile' %}active{% endif %}"><span class="nav-icon">P</span><span>Profile</span></a>
+        <a href="/csrf/settings" class="{% if request.path == '/csrf/settings' %}active{% endif %}"><span class="nav-icon">S</span><span>Settings</span></a>
+        {% if current_user.admin or current_user.role == "ADMIN" %}
+          <a href="/admin/users" class="{% if request.path == '/admin/users' %}active{% endif %}"><span class="nav-icon">A</span><span>Admin users</span></a>
+        {% endif %}
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="page-heading">
+          <span class="page-icon">{% block page_icon %}OD{% endblock %}</span>
+          <div>
+            <p class="eyebrow">{% block eyebrow %}Operations{% endblock %}</p>
+            <h1>{% block page_title %}Workspace{% endblock %}</h1>
+          </div>
+        </div>
+        <div class="account-box">
+          <span class="account-avatar">{{ current_user.username|slice:":1"|upper }}</span>
+          <div>
+            <strong>{{ current_user.username }}</strong>
+            <span>{{ current_user.role }}</span>
+          </div>
+          <a class="secondary-button" href="/logout">Sign out</a>
+        </div>
+      </header>
+  {% else %}
+    <main class="public-content">
+  {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,329 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "insecure-python-app-expected-findings",
+          "rules": [
+            {
+              "id": "python-sqli",
+              "name": "Request-driven SQL concatenation"
+            },
+            {
+              "id": "python-idor",
+              "name": "Object lookup without owner authorization"
+            },
+            {
+              "id": "python-mass-assignment",
+              "name": "Caller controls server-side user fields"
+            },
+            {
+              "id": "python-unsigned-jwt",
+              "name": "Unsigned JWT claims are trusted"
+            },
+            {
+              "id": "python-homegrown-session",
+              "name": "Session token is Base64 user id"
+            },
+            {
+              "id": "python-ssrf",
+              "name": "Server fetches caller supplied URL"
+            },
+            {
+              "id": "python-path-traversal",
+              "name": "Caller controls file path segment"
+            },
+            {
+              "id": "python-command-injection",
+              "name": "Caller input reaches shell command"
+            },
+            {
+              "id": "python-eval",
+              "name": "Caller input reaches eval"
+            },
+            {
+              "id": "python-pickle",
+              "name": "Caller input reaches pickle.loads"
+            },
+            {
+              "id": "python-weak-crypto",
+              "name": "Weak or homegrown cryptography"
+            },
+            {
+              "id": "python-cors",
+              "name": "Credentialed CORS reflects arbitrary origin"
+            },
+            {
+              "id": "python-csrf",
+              "name": "CSRF token is not verified"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "python-sqli",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Request-driven SQL concatenation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/db.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-idor",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Object lookup without owner authorization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-mass-assignment",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Caller controls server-side user fields"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/db.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-unsigned-jwt",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Unsigned JWT claims are trusted"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/auth.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-homegrown-session",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Session token is Base64 user id"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/auth.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-ssrf",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Server fetches caller supplied URL"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-path-traversal",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Caller controls file path segment"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-command-injection",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Caller input reaches shell command"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-eval",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Caller input reaches eval"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-pickle",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Caller input reaches pickle.loads"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-weak-crypto",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Weak or homegrown cryptography"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/crypto_services.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-cors",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Credentialed CORS reflects arbitrary origin"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/api.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-csrf",
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "CSRF token is not verified"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "insecure_python_app/views.py"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

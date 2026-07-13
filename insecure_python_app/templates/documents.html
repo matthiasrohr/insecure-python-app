@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Documents{% endblock %}
+{% block page_icon %}F{% endblock %}
+{% block eyebrow %}Repository{% endblock %}
+{% block page_title %}Documents{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="section-heading">
+    <h1>Documents</h1>
+    <a class="button" href="/documents/new">New document</a>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Title</th><th>Tag</th><th>Storage</th><th>Owner</th><th></th></tr></thead>
+    <tbody>
+    {% for document in documents %}
+      <tr>
+        <td class="mono-cell">#{{ document.id }}</td>
+        <td>{{ document.title }}</td>
+        <td><span class="status-pill muted">{{ document.tag }}</span></td>
+        <td>{{ document.storage_name }}</td>
+        <td><span class="owner-chip">{{ document.owner_username }}</span></td>
+        <td><a class="table-action" href="/documents/{{ document.id }}/edit">Edit</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

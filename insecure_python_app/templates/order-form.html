@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Order form{% endblock %}
+{% block page_icon %}O{% endblock %}
+{% block eyebrow %}Fulfillment{% endblock %}
+{% block page_title %}{% if order %}Edit order{% else %}New order{% endif %}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{% if order %}Edit order {{ order.id }}{% else %}New order{% endif %}</h1>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Item name <input name="itemName" value="{{ order.item_name|default:'' }}" required></label>
+    <label>Status
+      <select name="status">
+        <option value="PENDING" {% if order.status == "PENDING" %}selected{% endif %}>PENDING</option>
+        <option value="PAID" {% if order.status == "PAID" %}selected{% endif %}>PAID</option>
+        <option value="CANCELLED" {% if order.status == "CANCELLED" %}selected{% endif %}>CANCELLED</option>
+      </select>
+    </label>
+    <label>Total <input name="totalAmount" value="{{ order.total_amount|default:'0' }}"></label>
+    <label>Region <input name="region" value="{{ order.region|default:'eu-central' }}"></label>
+    <label>Comment <textarea name="customerComment">{{ order.customer_comment|default:'' }}</textarea></label>
+    <label>Attachment <input name="attachment" type="file"></label>
+    <button type="submit">Save</button>
+  </form>
+  {% if order %}
+    <form method="post" action="/orders/{{ order.id }}/delete" class="inline-form">
+      <button class="danger" type="submit">Delete</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Document form{% endblock %}
+{% block page_icon %}F{% endblock %}
+{% block eyebrow %}Repository{% endblock %}
+{% block page_title %}{% if document %}Edit document{% else %}New document{% endif %}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{% if document %}Edit document {{ document.id }}{% else %}New document{% endif %}</h1>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Title <input name="title" value="{{ document.title|default:'' }}" required></label>
+    <label>Tag <input name="tag" value="{{ document.tag|default:'general' }}"></label>
+    <label>Storage name <input name="storageName" value="{{ document.storage_name|default:'readme.txt' }}"></label>
+    <label>Classification
+      <select name="classification">
+        <option value="PUBLIC" {% if document.classification == "PUBLIC" %}selected{% endif %}>PUBLIC</option>
+        <option value="INTERNAL" {% if document.classification == "INTERNAL" %}selected{% endif %}>INTERNAL</option>
+        <option value="RESTRICTED" {% if document.classification == "RESTRICTED" %}selected{% endif %}>RESTRICTED</option>
+      </select>
+    </label>
+    <label>Content <textarea name="content">{{ document.content|default:'' }}</textarea></label>
+    <label>Upload <input name="upload" type="file"></label>
+    <button type="submit">Save</button>
+  </form>
+  {% if document %}
+    <form method="post" action="/documents/{{ document.id }}/delete" class="inline-form">
+      <button class="danger" type="submit">Delete</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

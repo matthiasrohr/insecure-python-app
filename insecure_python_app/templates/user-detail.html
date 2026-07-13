@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}User {{ target.id }}{% endblock %}
+{% block page_icon %}U{% endblock %}
+{% block eyebrow %}Directory{% endblock %}
+{% block page_title %}User {{ target.id }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>User {{ target.id }}</h1>
+  <dl class="details">
+    <dt>Username</dt><dd>{{ target.username }}</dd>
+    <dt>Email</dt><dd>{{ target.email }}</dd>
+    <dt>Role</dt><dd>{{ target.role }}</dd>
+    <dt>Admin</dt><dd>{{ target.admin }}</dd>
+    <dt>Region</dt><dd>{{ target.region }}</dd>
+  </dl>
+</section>
+{% endblock %}

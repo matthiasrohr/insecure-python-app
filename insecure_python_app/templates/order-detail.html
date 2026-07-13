@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.id }}{% endblock %}
+{% block page_icon %}O{% endblock %}
+{% block eyebrow %}Fulfillment{% endblock %}
+{% block page_title %}Order {{ order.id }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="section-heading">
+    <h1>Order {{ order.id }}</h1>
+    <a class="button secondary" href="/orders/{{ order.id }}/edit">Edit</a>
+  </div>
+  <dl class="details">
+    <dt>Item</dt><dd>{{ order.item_name }}</dd>
+    <dt>Status</dt><dd>{{ order.status }}</dd>
+    <dt>Total</dt><dd>{{ order.total_amount }}</dd>
+    <dt>Region</dt><dd>{{ order.region }}</dd>
+    <dt>Owner</dt><dd>{{ order.owner_username }} · {{ order.owner_email }}</dd>
+    <dt>Comment</dt><dd>{{ order.customer_comment }}</dd>
+    <dt>Attachment</dt><dd>{{ order.attachment_name|default:"none" }}</dd>
+  </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Edit user{% endblock %}
+{% block page_icon %}A{% endblock %}
+{% block eyebrow %}Administration{% endblock %}
+{% block page_title %}Edit user{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Edit {{ target.username }}</h1>
+  <form method="post" class="form">
+    <label>Email <input name="email" value="{{ target.email }}"></label>
+    <label>Role <input name="role" value="{{ target.role }}"></label>
+    <label>Region <input name="region" value="{{ target.region }}"></label>
+    <label class="checkbox"><input name="admin" type="checkbox" {% if target.admin %}checked{% endif %}> Admin</label>
+    <button type="submit">Save</button>
+  </form>
+</section>
+{% endblock %}

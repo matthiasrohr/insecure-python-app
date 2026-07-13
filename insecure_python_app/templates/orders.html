@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block page_icon %}O{% endblock %}
+{% block eyebrow %}Fulfillment{% endblock %}
+{% block page_title %}Orders{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="section-heading">
+    <h1>Orders</h1>
+    <a class="button" href="/orders/new">New order</a>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Item</th><th>Status</th><th>Total</th><th>Region</th><th>Owner</th><th></th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+      <tr>
+        <td class="mono-cell">#{{ order.id }}</td>
+        <td><a class="inline-link" href="/orders/{{ order.id }}">{{ order.item_name }}</a></td>
+        <td><span class="status-pill {% if order.status == 'PENDING' %}warning{% elif order.status == 'CANCELLED' %}danger{% endif %}">{{ order.status }}</span></td>
+        <td>{{ order.total_amount }}</td>
+        <td><span class="region-chip">{{ order.region }}</span></td>
+        <td><span class="owner-chip">{{ order.owner_username }}</span></td>
+        <td><a class="table-action" href="/orders/{{ order.id }}/edit">Edit</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

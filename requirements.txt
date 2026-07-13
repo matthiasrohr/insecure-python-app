@@ -1,0 +1,11 @@
+fastapi==0.110.1
+starlette==0.37.2
+uvicorn==0.29.0
+django==5.0.6
+python-multipart==0.0.20
+requests==2.32.4
+cryptography==3.4.8
+pydantic==2.7.1
+anyio==4.3.0
+pytest==9.0.2
+httpx==0.25.2

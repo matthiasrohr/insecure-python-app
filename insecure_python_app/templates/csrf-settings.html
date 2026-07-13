@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block page_icon %}S{% endblock %}
+{% block eyebrow %}Contact{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Contact settings</h1>
+  <form method="post" action="/csrf/settings" class="form">
+    <input type="hidden" name="formToken" value="{{ form_token }}">
+    <label>Notification email <input name="contactEmail" value="{{ contact_email }}"></label>
+    <button type="submit">Save settings</button>
+  </form>
+</section>
+{% endblock %}
